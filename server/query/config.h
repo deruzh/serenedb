@@ -150,6 +150,10 @@ class Config : public velox::config::IConfig {
                    "join_order_algorithm is not validated");
         return axiom::optimizer::JoinOrder::kSyntactic;
       }
+    } else if constexpr (T == VariableType::Bool) {
+      return absl::EqualsIgnoreCase(*value_str, "on") ||
+          absl::EqualsIgnoreCase(*value_str, "true") ||
+          absl::EqualsIgnoreCase(*value_str, "yes") || *value_str == "1";
     } else if constexpr (T == VariableType::U32) {
       uint32_t r = 0;
       const bool ok = absl::SimpleAtoi<uint32_t>(*value_str, &r);

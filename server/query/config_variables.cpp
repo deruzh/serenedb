@@ -47,6 +47,16 @@ constexpr auto kVariableDescription =
         "cost",
       },
     },
+    {
+      "use_dq_join_order",
+      {
+        VariableType::Bool,
+        "When on, computes the join order with the ported DPHyp hypergraph "
+        "optimizer and runs the rest of planning in syntactic mode following "
+        "that order. Off by default.",
+        "false",
+      },
+    },
     // pg specific variables
     {
       "search_path",

@@ -166,6 +166,8 @@ void Query::CompileQuery() {
     .joinOrder =
       config.Get<VariableType::JoinOrderAlgorithm>("join_order_algorithm"),
 
+    .useDqJoinOrder = config.Get<VariableType::Bool>("use_dq_join_order"),
+
     // TODO(mbkkt) single option about aggregation?
     .alwaysPlanPartialAggregation = false,
     .alwaysPlanSingleAggregation = false,
